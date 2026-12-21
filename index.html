@@ -298,3 +298,23 @@ function bootGame() {
 		try {
 			if (!(window.crypto && crypto.subtle)) {
 				throw new Error('This browser needs a secure (https) connection to check the passcode.');
+			}
+			const digest = await sha256Hex(input.value.trim().toLowerCase());
+			if (digest === EXPECTED) {
+				try { sessionStorage.setItem('eua_unlocked', '1'); } catch (e) { /* ignore */ }
+				input.blur();
+				start();
+				return;
+			}
+			err.textContent = 'That passcode is not right. Try again.';
+			input.select();
+		} catch (e) {
+			err.textContent = e.message || 'Something went wrong. Try again.';
+		}
+		btn.disabled = false;
+	});
+}());
+		</script>
+	</body>
+</html>
+
